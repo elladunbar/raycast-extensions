@@ -1,0 +1,97 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "migadu",
+  "title": "Migadu",
+  "description": "Create and manage email aliases on your Migadu domain",
+  "icon": "extension-icon.png",
+  "author": "elladunbar",
+  "categories": [
+    "Communication",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "email",
+      "title": "Account Email",
+      "description": "The email address you log in to Migadu with",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "you@example.com"
+    },
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "Create one at My Account → API Keys in the Migadu admin panel",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "domain",
+      "title": "Domain",
+      "description": "The Migadu domain to manage aliases on",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "example.com"
+    },
+    {
+      "name": "defaultDestinations",
+      "title": "Default Destinations",
+      "description": "Comma-separated addresses new aliases forward to",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "you@example.com"
+    }
+  ],
+  "commands": [
+    {
+      "name": "create-alias",
+      "title": "Create Alias",
+      "subtitle": "Migadu",
+      "description": "Create a new email alias with a form",
+      "mode": "view"
+    },
+    {
+      "name": "quick-create-alias",
+      "title": "Quick Create Alias",
+      "subtitle": "Migadu",
+      "description": "Create an alias forwarding to your default destinations and copy it",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "localPart",
+          "placeholder": "alias (blank = random)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "list-aliases",
+      "title": "Search Aliases",
+      "subtitle": "Migadu",
+      "description": "Browse, copy, edit, and delete your aliases",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.13.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3"
+  }
+}
